@@ -1,0 +1,11 @@
+Fecha,ID_Pedido,Cliente,Telefono,Direccion,Notas,Canal,Producto,Cantidad,MontoTotal,CostoTotal,Estado
+2026-04-01,PED-001,Maria Gomez,3120000001,Calle 1 #2-3,,WhatsApp,Vela Calma Profunda,2,50000,17000,Entregado
+2026-04-02,PED-002,Carlos Ruiz,3120000002,Cra 4 #5-6,Entregar en portería,Instagram,Jabón Avena y Miel,3,36000,12000,Entregado
+2026-04-02,PED-003,Ana Silva,3120000003,Avenida 7 #8-9,,Web,Kit Regalo Relax,1,45000,20000,Enviado
+2026-04-04,PED-004,Laura Perez,3120000004,Calle 10 #11-12,,WhatsApp,Vela Energía Cítrica,1,24000,8000,Entregado
+2026-04-05,PED-005,Sofia Castro,3120000005,Cra 13 #14-15,,Web,Jabón Lavanda Relax,4,54000,18000,Preparacion
+2026-04-06,PED-006,Diego Luna,3120000006,Calle 16 #17-18,Empaque de regalo,Instagram,Vela Bosque Encantado,2,56000,18000,Entregado
+2026-04-07,PED-007,Camila Soto,3120000007,Avenida 19 #20-21,,WhatsApp,Vela Calma Profunda,1,25000,8500,Enviado
+2026-04-08,PED-008,Luis Martinez,3120000008,Cra 22 #23-24,,Web,Set Muestras,1,15000,5000,Preparacion
+2026-04-09,PED-009,Elena Rojas,3120000009,Calle 25 #26-27,,Instagram,Jabón Arcilla Purificante,2,30000,10000,Pendiente
+2026-04-09,PED-010,Pedro Sanchez,3120000010,Cra 28 #29-30,,WhatsApp,Vela Energía Cítrica,2,48000,16000,Pendiente

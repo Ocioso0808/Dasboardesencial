@@ -1,0 +1,36 @@
+ID,Producto,Categoria,StockActual,StockMinimo,CostoUnitario,PrecioVenta,Estado,UnidadMedida,MedidaPorCosto,Receta_Cera,Receta_Fragancia,Receta_Pabilo,Receta_Colorante
+7,Cera de Soya Premium,Insumos,15,10,18000,0,Optimo,g,1000,0,0,0,Ninguno
+8,Esencia Lavanda,Insumos,2,5,15000,0,Critico,ml,100,0,0,0,Ninguno
+9,Pabilo de Algodón,Insumos,120,50,8000,0,Optimo,cm,1000,0,0,0,Ninguno
+10,Cajas Empaque M,Empaques,40,50,800,0,Bajo,un,1,0,0,0,Ninguno
+11,Colorante Orgánico Rosa,Insumos,5,2,12000,0,Optimo,ml,30,0,0,0,Ninguno
+12,Etiqueta Personalizada,Empaques,200,50,250,0,Optimo,un,1,0,0,0,Ninguno
+13,Cera de Abeja,Insumos,10,5,25000,0,Optimo,g,1000,0,0,0,Ninguno
+14,Esencia Cítrica,Insumos,4,5,15000,0,Bajo,ml,100,0,0,0,Ninguno
+15,Oso buchón,Producto,0,5,0,0,Optimo,un,1,236,18,14,Pintura
+16,Oso mediano,Producto,0,5,0,0,Optimo,un,1,119,7,9,Pintura
+17,Oso pequeño,Producto,0,5,0,0,Optimo,un,1,18,1.5,3,Pintura
+18,Molde vela,Producto,0,5,0,0,Optimo,un,1,136,10,7,Pintura
+19,Vaca Lola,Producto,0,5,0,0,Optimo,un,1,67,5.3,9,Pintura
+20,Moldes nubes,Producto,0,5,0,0,Optimo,un,1,79,5,8,Colorante
+21,León,Producto,0,5,0,0,Optimo,un,1,22,1.7,6,Colorante
+22,Jirafa,Producto,0,5,0,0,Optimo,un,1,42,3,13,Colorante
+23,Margarita,Producto,0,5,0,0,Optimo,un,1,20,1,4,Colorante
+24,Mariposa,Producto,0,5,0,0,Optimo,un,1,8,6,6,Colorante
+25,Molde ramo tulipanes,Producto,0,5,0,0,Optimo,un,1,98,8,14,Colorante
+26,Duende navideño,Producto,0,5,0,0,Optimo,un,1,65,3,12,Pintura
+27,Pesebre navideño,Producto,0,5,0,0,Optimo,un,1,110,6,12,Pintura
+28,Oso panal miel,Producto,0,5,0,0,Optimo,un,1,83,5,12,Pintura
+29,Conejita,Producto,0,5,0,0,Optimo,un,1,48,2,10,Colorante
+30,Molde luna,Producto,0,5,0,0,Optimo,un,1,108,6,12,Pintura
+31,2 rosas para ramos,Producto,0,5,0,0,Optimo,un,1,32,1,8,Pintura
+32,Molde mamá/hija,Producto,0,5,0,0,Optimo,un,1,71,5,11,Pintura
+33,Vela Aromática Mini,Producto,0,5,0,0,Optimo,un,1,0,0,0,Ninguno
+34,Vela Aromática Medium,Producto,0,5,0,0,Optimo,un,1,0,0,0,Ninguno
+35,Vela Aromática Large,Producto,0,5,0,0,Optimo,un,1,0,0,0,Ninguno
+36,Vela Figura Animales (Set),Producto,0,5,0,0,Optimo,un,1,0,0,0,Ninguno
+37,Vela Decorativa Abstracta,Producto,0,5,0,0,Optimo,un,1,0,0,0,Ninguno
+38,Vela Vela de Masaje,Producto,0,5,0,0,Optimo,un,1,0,0,0,Ninguno
+39,Vela Té-Light (Pack x10),Producto,0,5,0,0,Optimo,un,1,0,0,0,Ninguno
+40,Vela Pilar Natural,Producto,0,5,0,0,Optimo,un,1,0,0,0,Ninguno
+41,Vela Antiestrés (Lavanda),Producto,0,5,0,0,Optimo,un,1,0,0,0,Ninguno
