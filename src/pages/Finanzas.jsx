@@ -3,7 +3,11 @@ import Papa from 'papaparse';
 import { DollarSign, Percent, TrendingUp, Wallet, Search, Plus, Trash2, Beaker, Package, Calculator, Box } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import MetricCard from '../components/MetricCard';
+import { fetchSheetData, saveLocalBackup, getLocalBackup } from '../services/googleSheets';
 
+const GOOGLE_SHEET_ID = '1vU7F39V139C5p6aX9fL2w8wY1-N3n_7UaLpP_qQ7kY';
+
+// We keep these for fallback if the sheet is unreachable and no local backup exists
 import inventarioCsvRaw from '../data/inventario.csv?raw';
 import ventasCsvRaw from '../data/ventas.csv?raw';
 
@@ -98,51 +102,70 @@ export default function Finanzas() {
   };
 
   useEffect(() => {
-    // 1. Calcular rentabilidad del catálogo leyendo inventario
-    const localData = localStorage.getItem('pura_esencia_inventario');
-    if (localData) {
-      processInvData(JSON.parse(localData));
-    } else {
-      Papa.parse(inventarioCsvRaw, {
-        header: true,
-        skipEmptyLines: true,
-        dynamicTyping: true,
-        complete: (resultsInv) => {
-          const invData = resultsInv.data;
-          processInvData(invData);
-          localStorage.setItem('pura_esencia_inventario', JSON.stringify(invData));
+    const initializeData = async () => {
+      try {
+        // 1. Fetch and process Inventory data
+        const invData = await fetchSheetData();
+        processInvData(invData);
+        saveLocalBackup('pura_esencia_inventario', invData);
+      } catch (error) {
+        console.error('Error fetching inventory from cloud, using backup:', error);
+        const localInv = getLocalBackup('pura_esencia_inventario');
+        if (localInv) {
+          processInvData(localInv);
+        } else {
+          Papa.parse(inventarioCsvRaw, {
+            header: true,
+            skipEmptyLines: true,
+            dynamicTyping: true,
+            complete: (resultsInv) => {
+              processInvData(resultsInv.data);
+              saveLocalBackup('pura_esencia_inventario', resultsInv.data);
+            }
+          });
         }
-      });
-    }
+      }
 
-    // 2. Calcular flujo usando ventas
-    Papa.parse(ventasCsvRaw, {
-      header: true,
-      skipEmptyLines: true,
-      dynamicTyping: true,
-      complete: (resultsVentas) => {
-        const vData = resultsVentas.data;
-        const totalIngresos = vData.reduce((acc, row) => acc + (row.MontoTotal || 0), 0);
-        const totalCostos = vData.reduce((acc, row) => acc + (row.CostoTotal || 0), 0);
-        const gananciaBruta = totalIngresos - totalCostos;
-        const margen = totalIngresos > 0 ? (gananciaBruta / totalIngresos) * 100 : 0;
-
-        setFinanzasGenerales({
-          ingresoTotal: totalIngresos,
-          costoTotal: totalCostos,
-          gananciaBruta: gananciaBruta,
-          margenPromedio: margen
+      // 2. Handle Sales data
+      try {
+        const vDataCloud = await fetchSheetData(GOOGLE_SHEET_ID, 'Ventas');
+        processVentasData(vDataCloud);
+      } catch (error) {
+        console.error('Error fetching sales from cloud, using local CSV:', error);
+        Papa.parse(ventasCsvRaw, {
+          header: true,
+          skipEmptyLines: true,
+          dynamicTyping: true,
+          complete: (resultsVentas) => {
+            processVentasData(resultsVentas.data);
+          }
         });
       }
-    });
+    };
+
+    initializeData();
 
     // Cargar Historial y Recetas Guardadas
     const hist = localStorage.getItem('pura_esencia_historial_calculos');
     if (hist) setCalculationHistory(JSON.parse(hist));
-    
+
     const rec = localStorage.getItem('pura_esencia_recetas');
     if (rec) setSavedRecipes(JSON.parse(rec));
   }, []);
+
+  const processVentasData = (vData) => {
+    const totalIngresos = vData.reduce((acc, row) => acc + (row.MontoTotal || 0), 0);
+    const totalCostos = vData.reduce((acc, row) => acc + (row.CostoTotal || 0), 0);
+    const gananciaBruta = totalIngresos - totalCostos;
+    const margen = totalIngresos > 0 ? (gananciaBruta / totalIngresos) * 100 : 0;
+
+    setFinanzasGenerales({
+      ingresoTotal: totalIngresos,
+      costoTotal: totalCostos,
+      gananciaBruta: gananciaBruta,
+      margenPromedio: margen
+    });
+  };
 
   // --- LÓGICA DE la CALCULADORA EXPERTA ---
 

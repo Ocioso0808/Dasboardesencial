@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Papa from 'papaparse';
-import { PackageSearch, AlertTriangle, CheckCircle, Search, Download, Upload, Plus, X, Edit2, Trash2 } from 'lucide-react';
-
-import inventarioCsvRaw from '../data/inventario.csv?raw';
+import { PackageSearch, AlertTriangle, CheckCircle, Search, Download, Upload, Plus, X, Edit2, Trash2, RefreshCw } from 'lucide-react';
+import { fetchSheetData, saveLocalBackup, getLocalBackup } from '../services/googleSheets';
 
 export default function Inventario() {
   const [inventario, setInventario] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [activeTab, setActiveTab] = useState('Todos');
   const fileInputRef = useRef(null);
@@ -78,21 +78,35 @@ export default function Inventario() {
   };
 
   useEffect(() => {
-    const localData = localStorage.getItem('pura_esencia_inventario');
-    if (localData) {
-      setInventario(JSON.parse(localData));
-    } else {
-      Papa.parse(inventarioCsvRaw, {
-        header: true,
-        skipEmptyLines: true,
-        dynamicTyping: true,
-        complete: (results) => {
-          setInventario(results.data);
-          localStorage.setItem('pura_esencia_inventario', JSON.stringify(results.data));
-        }
-      });
-    }
+    loadData();
   }, []);
+
+  const loadData = async () => {
+    setIsLoading(true);
+    try {
+      const cloudData = await fetchSheetData();
+      setInventario(cloudData);
+      saveLocalBackup('pura_esencia_inventario', cloudData);
+    } catch (error) {
+      console.error('Error loading cloud data, falling back to local:', error);
+      const localData = getLocalBackup('pura_esencia_inventario');
+      if (localData) {
+        setInventario(localData);
+      } else {
+        Papa.parse(inventarioCsvRaw, {
+          header: true,
+          skipEmptyLines: true,
+          dynamicTyping: true,
+          complete: (results) => {
+            setInventario(results.data);
+            saveLocalBackup('pura_esencia_inventario', results.data);
+          }
+        });
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const formatCurrency = (value) => {
     return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(value);
@@ -152,20 +166,27 @@ export default function Inventario() {
         </div>
         
         <div className="flex gap-2">
-           <button 
+           <button
              onClick={() => setShowAddModal(true)}
              className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-700 rounded-full text-sm font-medium hover:bg-gray-50 transition-colors"
            >
              <Plus size={16} /> Nuevo Ítem
            </button>
-           <button 
+           <button
+             onClick={loadData}
+             disabled={isLoading}
+             className={`flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-700 rounded-full text-sm font-medium hover:bg-gray-50 transition-colors ${isLoading ? 'opacity-50 cursor-not-allowed' : ''}`}
+           >
+             <RefreshCw size={16} className={isLoading ? 'animate-spin' : ''} /> {isLoading ? 'Sincronizando...' : 'Sincronizar'}
+           </button>
+           <button
              onClick={() => fileInputRef.current.click()}
              className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-700 rounded-full text-sm font-medium hover:bg-gray-50 transition-colors hidden md:flex"
            >
              <Upload size={16} /> Importar
              <input type="file" accept=".csv" className="hidden" ref={fileInputRef} onChange={handleImportCSV} />
            </button>
-           <button 
+           <button
              onClick={handleExportCSV}
              className="flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary border border-primary/20 rounded-full text-sm font-medium hover:bg-primary hover:text-white transition-colors"
            >
